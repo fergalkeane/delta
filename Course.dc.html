@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Course · TechOps University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0" rel="stylesheet">
+<script src="data.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;background:#F2F3F5;font-family:'Barlow',sans-serif;color:#12172F;-webkit-font-smoothing:antialiased}a{color:#C01933}a:hover{color:#9B0A33}input,button{font-family:inherit}input::placeholder{color:#8A93A8}</style>
+</helmet>
+<div style="min-height:100vh;display:flex;background:#F2F3F5">
+  <dc-import name="Nav" active="{{ activeNav }}" hint-size="72px,100vh"></dc-import>
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}"><div style="height:60px;flex:none"></div></sc-if>
+    <main data-screen-label="04 Course" style="flex:1">
+      <sc-if value="{{ ready }}" hint-placeholder-val="{{ true }}">
+        <section style="position:relative;background:#12172F url({{ c.img }}) center/cover;color:#fff">
+          <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,23,47,.97) 0%,rgba(18,23,47,.86) 50%,rgba(18,23,47,.4) 100%)"></div>
+          <div style="position:relative;max-width:1200px;margin:0 auto;padding:clamp(22px,4vw,40px) clamp(16px,4vw,40px) clamp(32px,5vw,56px);display:flex;flex-direction:column;gap:18px">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.12em">
+              <a href="Catalog.dc.html" style="color:#C9CEDB;text-decoration:none">COURSES</a><span style="color:#8A93A8">/</span>
+              <a href="{{ c.catHref }}" style="color:#C9CEDB;text-decoration:none">{{ c.catName }}</a>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <span style="font:600 13px 'IBM Plex Mono',monospace;padding:5px 10px;border-radius:4px;background:#C01933">{{ c.code }}</span>
+              <span style="font:600 13px 'Barlow',sans-serif;padding:5px 10px;border-radius:4px;border:1px solid rgba(255,255,255,.35)">{{ c.level }}</span>
+            </div>
+            <h1 style="margin:0;font:700 clamp(38px,5.5vw,64px)/.95 'Barlow Condensed',sans-serif;text-transform:uppercase;max-width:18ch;text-wrap:balance">{{ c.title }}</h1>
+            <p style="margin:0;font-size:18px;line-height:1.55;color:#D5DAE4;max-width:62ch;text-wrap:pretty">{{ c.desc }}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px 24px">
+              <sc-for list="{{ c.meta }}" as="m" hint-placeholder-count="4">
+                <span style="display:flex;align-items:center;gap:8px;font-size:15px;color:#E2E6EE"><span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1;color:#FF8A9B">{{ m.icon }}</span>{{ m.t }}</span>
+              </sc-for>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
+              <a href="{{ startHref }}" style="height:54px;padding:0 26px;background:#C01933;color:#fff;border-radius:8px;font:600 17px 'Barlow',sans-serif;display:flex;align-items:center;gap:10px;text-decoration:none" style-hover="background:#9B0A33;color:#fff"><span style="font-family:'Material Symbols Outlined';font-size:24px;line-height:1">play_arrow</span>{{ startLabel }}</a>
+              <button onClick="{{ toggleBookmark }}" style="height:54px;padding:0 20px;background:rgba(255,255,255,.06);color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:8px;font:600 16px 'Barlow',sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px"><span style="font-family:'Material Symbols Outlined';font-size:22px;line-height:1;font-variation-settings:'FILL' {{ bmFill }}">bookmark</span>{{ bookmarkLabel }}</button>
+            </div>
+          </div>
+        </section>
+
+        <div style="max-width:1200px;margin:0 auto;padding:32px clamp(16px,4vw,40px) 56px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+          <div style="flex:2 1 560px;min-width:0;display:flex;flex-direction:column;gap:28px">
+            <section style="background:#fff;border:1px solid #E1E3E8;border-radius:12px;padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:16px">
+              <h2 style="margin:0;font:700 24px 'Barlow Condensed',sans-serif;text-transform:uppercase">What you'll learn</h2>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 24px">
+                <sc-for list="{{ outcomes }}" as="o" hint-placeholder-count="4">
+                  <div style="display:flex;gap:10px;font-size:16px;line-height:1.45"><span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1.2;color:#C01933">check</span><span>{{ o }}</span></div>
+                </sc-for>
+              </div>
+            </section>
+            <section style="display:flex;flex-direction:column;gap:14px">
+              <h2 style="margin:0;font:700 24px 'Barlow Condensed',sans-serif;text-transform:uppercase">Syllabus</h2>
+              <sc-for list="{{ mods }}" as="m" hint-placeholder-count="3">
+                <div style="background:#fff;border:1px solid #E1E3E8;border-radius:12px;overflow:hidden">
+                  <div style="padding:14px 18px;background:#F7F8FA;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+                    <div style="display:flex;flex-direction:column;gap:2px"><span style="font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#C01933">{{ m.kicker }}</span><span style="font-size:17px;font-weight:600">{{ m.title }}</span></div>
+                    <span style="font-size:13px;color:#5A6172">{{ m.count }}</span>
+                  </div>
+                  <sc-for list="{{ m.lessons }}" as="l" hint-placeholder-count="2">
+                    <a href="{{ l.href }}" style="display:flex;align-items:center;gap:14px;padding:14px 18px;min-height:64px;border-top:1px solid #EEF0F3;text-decoration:none;color:#12172F" style-hover="background:#FAFAFB;color:#12172F">
+                      <span style="width:36px;height:36px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:{{ l.icBg }};color:{{ l.icColor }}"><span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1">{{ l.icon }}</span></span>
+                      <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:500">{{ l.title }}</span><span style="font-size:13px;color:#5A6172">{{ l.meta }}</span></span>
+                      <span style="font:600 13px 'Barlow',sans-serif;color:{{ l.stColor }}">{{ l.status }}</span>
+                    </a>
+                  </sc-for>
+                </div>
+              </sc-for>
+            </section>
+          </div>
+          <aside style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:16px">
+            <div style="background:#fff;border:1px solid #E1E3E8;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:14px">
+              <span style="font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#5A6172">YOUR PROGRESS</span>
+              <div style="display:flex;align-items:baseline;gap:6px"><span style="font:700 56px/1 'Barlow Condensed',sans-serif;color:#C01933">{{ c.pct }}</span><span style="font:700 26px 'Barlow Condensed',sans-serif;color:#C01933">%</span></div>
+              <div style="display:flex;gap:4px">
+                <sc-for list="{{ segs }}" as="sg" hint-placeholder-count="7">
+                  <span style="flex:1;height:8px;border-radius:4px;background:{{ sg.bg }}"></span>
+                </sc-for>
+              </div>
+              <span style="font-size:15px;color:#3A4152">{{ c.doneLine }}</span>
+              <sc-if value="{{ hasDue }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:8px;background:#FBE8EB;color:#A3132A;font-weight:600;font-size:15px"><span style="font-family:'Material Symbols Outlined';font-size:22px;line-height:1">event</span>{{ dueLabel }}</div>
+              </sc-if>
+            </div>
+            <div style="background:#fff;border:1px solid #E1E3E8;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px">
+              <span style="font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#5A6172">ON COMPLETION</span>
+              <div style="display:flex;gap:12px;align-items:flex-start"><span style="font-family:'Material Symbols Outlined';font-size:24px;line-height:1;color:#C01933">workspace_premium</span><span style="font-size:15px;line-height:1.45">Certificate recorded to your training file and visible to your lead.</span></div>
+            </div>
+          </aside>
+        </div>
+      </sc-if>
+    </main>
+    <dc-import name="Footer" hint-size="100%,60px"></dc-import>
+    <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}"><div style="height:66px;flex:none"></div></sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { ready: false, w: window.innerWidth };
+  componentDidMount() {
+    const go = () => { if (window.TOU.requireUser()) this.setState({ ready: true }); };
+    if (window.TOU) go(); else { const t = setInterval(() => { if (window.TOU) { clearInterval(t); go(); } }, 20); }
+    this._rs = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('resize', this._rs);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this._rs); }
+  renderVals() {
+    const T = window.TOU, mobile = this.state.w < 900;
+    if (!this.state.ready || !T) return { ready: false, mobile, activeNav: '' };
+    const c = T.course(T.param('id')), st = T.state(), done = st.done, fl = T.flat(c), cp = T.pct(c);
+    const first = fl.find(l => !done[l.id]) || fl[0], nDone = fl.filter(l => done[l.id]).length;
+    const bm = !!st.bookmarks[c.id], due = T.dueInfo(c.id);
+    document.title = c.code + ' ' + c.title + ' · TechOps University';
+    const counts = {}; fl.forEach(l => counts[l.type] = (counts[l.type] || 0) + 1);
+    return {
+      ready: true, mobile, activeNav: c.cat,
+      c: { code: c.code, title: c.title, img: c.img, level: c.level, pct: cp, catName: T.CATS.find(k => k.id === c.cat).name.toUpperCase(), catHref: T.url('Catalog', { cat: c.cat }),
+        desc: c.desc || 'Learn the approved procedure for ' + c.title.toLowerCase() + ', including safety precautions, a step-by-step walkthrough, and a short knowledge check.',
+        doneLine: nDone + ' of ' + fl.length + ' lessons complete',
+        meta: [{ icon: 'schedule', t: c.mins + ' min' }, { icon: 'format_list_numbered', t: fl.length + ' lessons' }]
+          .concat(Object.keys(counts).map(k => ({ icon: T.TYPES[k].icon, t: counts[k] + ' ' + T.TYPES[k].label + (counts[k] > 1 && (k === 'video' || k === 'pdf') ? 's' : '') })), c.ata ? [{ icon: 'tag', t: 'ATA ' + c.ata }] : []) },
+      outcomes: T.outcomes(c),
+      segs: fl.map(l => ({ bg: done[l.id] ? '#C01933' : '#ECEEF2' })),
+      hasDue: !!due && cp < 100, dueLabel: due ? due.label : '',
+      startHref: T.url('Lesson', { course: c.id, lesson: first.id }),
+      startLabel: cp === 0 ? 'Start course' : cp === 100 ? 'Review course' : 'Resume · Lesson ' + (fl.indexOf(first) + 1),
+      toggleBookmark: () => { T.toggleBookmark(c.id); this.forceUpdate(); },
+      bookmarkLabel: bm ? 'Saved' : 'Save', bmFill: bm ? 1 : 0,
+      mods: T.modsOf(c).map((m, mi) => {
+        const parts = m.title.split(' · ');
+        return { kicker: parts.length > 1 ? parts[0].toUpperCase() : 'MODULE ' + (mi + 1), title: parts[parts.length - 1], count: m.lessons.filter(l => done[l.id]).length + '/' + m.lessons.length + ' done',
+          lessons: m.lessons.map(x => {
+            const d = !!done[x.id], nxt = x.id === first.id && cp < 100;
+            return { title: x.title, href: T.url('Lesson', { course: c.id, lesson: x.id }), icon: d ? 'check' : T.TYPES[x.type].icon,
+              icBg: d ? '#2E7D4F' : nxt ? '#C01933' : '#EEF0F4', icColor: d || nxt ? '#fff' : '#12172F',
+              meta: T.TYPES[x.type].label + (x.type === 'video' && x.dur ? ' · ' + T.fmt(x.dur) : ''),
+              status: d ? 'Done' : nxt ? 'Up next' : '', stColor: d ? '#2E7D4F' : '#C01933' };
+          }) };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Sign in · TechOps University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0" rel="stylesheet">
+<script src="data.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;background:#fff;font-family:'Barlow',sans-serif;color:#12172F;-webkit-font-smoothing:antialiased}a{color:#C01933}a:hover{color:#9B0A33}input,button{font-family:inherit}input::placeholder{color:#8A93A8}</style>
+</helmet>
+<div data-screen-label="01 Login" style="min-height:100vh;position:relative;background:#12172F url(https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2400&q=70) center/cover;color:#fff;display:flex;flex-direction:column;gap:clamp(28px,5vw,56px);padding:clamp(20px,4vw,56px)">
+    <div style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,23,47,.92) 0%,rgba(18,23,47,.7) 45%,rgba(18,23,47,.35) 100%)"></div>
+    <div style="position:relative;display:flex;align-items:center;gap:16px">
+      <img src="assets/delta-logo-white.png" alt="Delta" style="height:28px;width:auto">
+      <span style="width:1px;height:30px;background:rgba(255,255,255,.35)"></span>
+      <span style="font:600 12px/1.2 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#FF8A9B">TECHOPS<br>UNIVERSITY</span>
+    </div>
+    <div style="position:relative;flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px;max-width:1280px;width:100%;margin:0 auto">
+    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px;max-width:640px">
+      <span style="font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#FF8A9B">DELTA TECHOPS · MAINTENANCE TRAINING</span>
+      <h1 style="margin:0;font:700 clamp(46px,7vw,92px)/.92 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.005em">Where knowledge takes flight.</h1>
+      <p style="margin:0;font-size:18px;line-height:1.5;color:#D5DAE4;max-width:46ch;text-wrap:pretty">Videos, task cards, slides and knowledge checks for every aircraft we maintain — on the hangar floor or at home.</p>
+      <div style="width:96px;height:6px;background:#C01933"></div>
+    </div>
+    <div style="flex:0 1 440px;width:100%;background:#fff;color:#12172F;border-radius:14px;box-shadow:0 24px 64px rgba(0,0,0,.4);padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#C01933">SIGN IN</span>
+        <h2 style="margin:0;font:700 44px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#12172F">Welcome back</h2>
+        <p style="margin:0;font-size:16px;line-height:1.5;color:#5A6172">Sign in with your company email and password.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <label style="font:600 14px 'Barlow',sans-serif;color:#12172F">Company email</label>
+        <div style="display:flex;align-items:center;gap:10px;height:56px;border:1.5px solid #C9CDD6;border-radius:8px;background:#fff;padding:0 14px" style-focus-within="border-color:#12172F">
+          <span style="font-family:'Material Symbols Outlined';font-size:22px;line-height:1;color:#5A6172">mail</span>
+          <input type="email" value="{{ email }}" onChange="{{ onEmail }}" onKeyDown="{{ onKey }}" placeholder="fergal@delta.com" style="flex:1;border:none;outline:none;font:400 17px 'Barlow',sans-serif;color:#12172F;background:transparent;min-width:0">
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><label style="font:600 14px 'Barlow',sans-serif;color:#12172F">Password</label><a href="#" style="font:600 13px 'Barlow',sans-serif;text-decoration:none">Forgot password?</a></div>
+        <div style="display:flex;align-items:center;gap:10px;height:56px;border:1.5px solid #C9CDD6;border-radius:8px;background:#fff;padding:0 6px 0 14px">
+          <span style="font-family:'Material Symbols Outlined';font-size:22px;line-height:1;color:#5A6172">lock</span>
+          <input type="{{ pwType }}" value="{{ pw }}" onChange="{{ onPw }}" onKeyDown="{{ onKey }}" placeholder="••••••••" style="flex:1;border:none;outline:none;font:400 17px 'Barlow',sans-serif;color:#12172F;background:transparent;min-width:0">
+          <button onClick="{{ togglePw }}" title="Show password" style="width:44px;height:44px;border:none;background:none;color:#5A6172;cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Outlined';font-size:22px;line-height:1">{{ pwIcon }}</span></button>
+        </div>
+      </div>
+      <button onClick="{{ signIn }}" style="height:56px;background:#C01933;color:#fff;border:none;border-radius:8px;font:600 17px 'Barlow',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px" style-hover="background:#9B0A33">{{ signLabel }}<span style="font-family:'Material Symbols Outlined';font-size:22px;line-height:1">arrow_forward</span></button>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:#5A6172;border-top:1px solid #E1E3E8;padding-top:18px">
+        <span>Need help? Contact the Training Desk.</span>
+        <span style="flex:1"></span>
+        <a href="#" style="color:#5A6172">Privacy</a><a href="#" style="color:#5A6172">Terms</a>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { email: '', pw: '', showPw: false, signing: false };
+  signIn() {
+    if (this.state.signing) return;
+    const e = this.state.email.trim() || 'fergal@delta.com';
+    this.setState({ signing: true });
+    setTimeout(() => { window.TOU.save({ user: { first: 'Fergal', last: '', email: e } }); window.TOU.go('Home'); }, 500);
+  }
+  renderVals() {
+    const s = this.state;
+    return {
+      email: s.email, onEmail: e => this.setState({ email: e.target.value }),
+      pw: s.pw, onPw: e => this.setState({ pw: e.target.value }),
+      pwType: s.showPw ? 'text' : 'password', pwIcon: s.showPw ? 'visibility_off' : 'visibility',
+      togglePw: () => this.setState({ showPw: !s.showPw }),
+      onKey: e => { if (e.key === 'Enter') this.signIn(); }, signIn: () => this.signIn(),
+      signLabel: s.signing ? 'Signing in…' : 'Sign in'
+    };
+  }
+}
+</script>
+</body>
+</html>

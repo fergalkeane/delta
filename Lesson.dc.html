@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Lesson · TechOps University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0" rel="stylesheet">
+<script src="data.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;background:#F2F3F5;font-family:'Barlow',sans-serif;color:#12172F;-webkit-font-smoothing:antialiased}a{color:#C01933}a:hover{color:#9B0A33}input,button{font-family:inherit}</style>
+</helmet>
+<div data-screen-label="05 Lesson" style="min-height:100vh;display:flex;flex-direction:column;background:#F2F3F5">
+  <header style="position:sticky;top:0;z-index:50;background:#12172F;color:#fff">
+    <div style="height:64px;display:flex;align-items:center;gap:12px;padding:0 clamp(8px,2vw,20px)">
+      <a href="{{ courseHref }}" title="Exit lesson" style="width:44px;height:44px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none" style-hover="background:rgba(255,255,255,.08);color:#fff"><span style="font-family:'Material Symbols Outlined';font-size:24px;line-height:1">close</span></a>
+      <img src="assets/delta-widget.png" alt="" style="height:20px;width:auto;flex:none">
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+        <span style="font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#FF8A9B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ course.code }} · {{ course.title }}</span>
+        <span style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ lesson.title }}</span>
+      </div>
+      <span style="font:500 13px 'IBM Plex Mono',monospace;color:#C9CEDB;flex:none">{{ lesson.pos }}</span>
+      <button onClick="{{ toggleOutline }}" style="height:40px;padding:0 12px;flex:none;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:{{ outlineBg }};color:#fff;font:600 14px 'Barlow',sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px"><span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1">list</span><sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">Outline</sc-if></button>
+    </div>
+    <div style="display:flex;gap:3px;padding:0 clamp(8px,2vw,20px) 10px">
+      <sc-for list="{{ segs }}" as="sg" hint-placeholder-count="7">
+        <a href="{{ sg.href }}" title="{{ sg.title }}" style="flex:1;height:5px;border-radius:3px;background:{{ sg.bg }}"></a>
+      </sc-for>
+    </div>
+  </header>
+
+  <sc-if value="{{ ready }}" hint-placeholder-val="{{ true }}">
+    <div style="flex:1;display:flex;align-items:flex-start;position:relative">
+      <main style="flex:1;min-width:0;max-width:1080px;margin:0 auto;padding:clamp(16px,3vw,32px) clamp(12px,3vw,32px) 120px;display:flex;flex-direction:column;gap:22px">
+
+        <sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#0B0F1E;border-radius:12px;overflow:hidden;display:flex;flex-direction:column">
+            <div onClick="{{ vToggle }}" style="position:relative;aspect-ratio:16/9;background:#283247 url({{ lesson.img }}) center/cover;display:flex;align-items:center;justify-content:center;cursor:pointer">
+              <div style="position:absolute;inset:0;background:rgba(11,15,30,{{ video.dim }})"></div>
+              <sc-if value="{{ video.showBig }}" hint-placeholder-val="{{ true }}">
+                <span style="position:relative;width:88px;height:88px;border-radius:50%;background:#C01933;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.4)"><span style="font-family:'Material Symbols Outlined';font-size:54px;line-height:1">{{ video.bigIcon }}</span></span>
+              </sc-if>
+              <sc-if value="{{ video.captions }}" hint-placeholder-val="{{ false }}">
+                <span style="position:absolute;bottom:18px;left:50%;transform:translateX(-50%);max-width:86%;background:rgba(0,0,0,.8);color:#fff;font-size:17px;padding:6px 14px;border-radius:4px;text-align:center">{{ video.caption }}</span>
+              </sc-if>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;padding:10px 14px 12px;color:#fff">
+              <div onClick="{{ vSeek }}" style="height:16px;display:flex;align-items:center;cursor:pointer">
+                <div style="flex:1;height:4px;background:rgba(255,255,255,.22);border-radius:2px;position:relative">
+                  <div style="position:absolute;left:0;top:0;bottom:0;width:{{ video.pctW }};background:#C01933;border-radius:2px"></div>
+                  <div style="position:absolute;top:-5px;left:{{ video.pctW }};width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff"></div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:4px">
+                <button onClick="{{ vToggle }}" style="width:44px;height:44px;background:none;border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Outlined';font-size:30px;line-height:1">{{ video.ctrlIcon }}</span></button>
+                <button onClick="{{ vBack }}" style="width:44px;height:44px;background:none;border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Outlined';font-size:26px;line-height:1">replay_10</span></button>
+                <span style="font:500 13px 'IBM Plex Mono',monospace;color:#C9CEDB;margin-left:4px">{{ video.time }}</span>
+                <span style="flex:1"></span>
+                <button onClick="{{ vCaptions }}" style="height:32px;padding:0 10px;border-radius:4px;border:1px solid rgba(255,255,255,.4);background:{{ video.ccBg }};color:#fff;font:600 13px 'Barlow',sans-serif;cursor:pointer">CC</button>
+                <button onClick="{{ vSpeed }}" style="height:32px;min-width:48px;padding:0 10px;border-radius:4px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font:500 13px 'IBM Plex Mono',monospace;cursor:pointer">{{ video.speed }}</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isPdf }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#3A404E;border-radius:12px;overflow:hidden;display:flex;flex-direction:column">
+            <div style="display:flex;align-items:center;gap:4px;padding:8px 10px;background:#2A2F3B;color:#fff;flex-wrap:wrap">
+              <span style="font-family:'Material Symbols Outlined';font-size:22px;line-height:1;color:#FF8A9B;margin:0 4px">picture_as_pdf</span>
+              <span style="font:500 13px 'IBM Plex Mono',monospace;flex:1 1 160px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#C9CEDB">{{ pdf.file }}</span>
+              <button onClick="{{ zoomOut }}" style="width:40px;height:40px;background:none;border:none;color:#fff;cursor:pointer"><span style="font-family:'Material Symbols Outlined';font-size:22px;line-height:1">remove</span></button>
+              <span style="font:500 13px 'IBM Plex Mono',monospace;min-width:44px;text-align:center">{{ pdf.zoomLabel }}</span>
+              <button onClick="{{ zoomIn }}" style="width:40px;height:40px;background:none;border:none;color:#fff;cursor:pointer"><span style="font-family:'Material Symbols Outlined';font-size:22px;line-height:1">add</span></button>
+              <button style="width:40px;height:40px;background:none;border:none;color:#fff;cursor:pointer"><span style="font-family:'Material Symbols Outlined';font-size:22px;line-height:1">download</span></button>
+            </div>
+            <div style="padding:clamp(12px,3vw,32px);overflow:auto;max-height:76vh;display:flex;flex-direction:column;gap:20px">
+              <sc-for list="{{ pdf.pages }}" as="pg" hint-placeholder-count="3">
+                <div style="width:100%;margin:0 auto;max-width:{{ pdf.maxW }};background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.35);padding:clamp(20px,6%,56px);font-size:{{ pdf.fs }};line-height:1.6;color:#12172F;display:flex;flex-direction:column;gap:1em">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid #12172F;padding-bottom:.7em;flex-wrap:wrap"><img src="assets/delta-logo.png" alt="Delta" style="height:1.1em;width:auto"><span style="font:500 .72em 'IBM Plex Mono',monospace;color:#5A6172">{{ pdf.ref }}</span></div>
+                  <h3 style="margin:0;font:700 1.5em 'Barlow Condensed',sans-serif;text-transform:uppercase">{{ pg.h }}</h3>
+                  <sc-for list="{{ pg.paras }}" as="p" hint-placeholder-count="2"><p style="margin:0;text-wrap:pretty">{{ p }}</p></sc-for>
+                  <sc-if value="{{ pg.hasWarn }}" hint-placeholder-val="{{ false }}">
+                    <div style="border:2px solid #C01933;border-radius:4px;padding:.8em 1em;background:#FFF5F6;display:flex;flex-direction:column;gap:.3em"><span style="font:600 .8em 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#C01933">{{ pg.warnLabel }}</span><span style="font-weight:600">{{ pg.warn }}</span></div>
+                  </sc-if>
+                  <sc-if value="{{ pg.hasSteps }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;flex-direction:column;border-top:1px solid #E1E3E8">
+                      <sc-for list="{{ pg.steps }}" as="st" hint-placeholder-count="4">
+                        <div style="display:flex;gap:1em;padding:.55em 0;border-bottom:1px solid #E1E3E8"><span style="font:600 .9em 'IBM Plex Mono',monospace;color:#C01933;min-width:1.6em">{{ st.n }}</span><span>{{ st.t }}</span></div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <div style="margin-top:.6em;font:500 .7em 'IBM Plex Mono',monospace;color:#8A93A8;display:flex;justify-content:space-between;gap:12px"><span>TRAINING AID · REFER TO CURRENT AMM</span><span>{{ pg.num }}</span></div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isSlides }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#12172F;color:#fff;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)">
+              <div style="padding:clamp(16px,5%,52px);display:flex;flex-direction:column;gap:clamp(8px,2vw,20px);justify-content:center">
+                <span style="font:600 clamp(10px,1.2vw,13px) 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#FF8A9B">{{ slides.kicker }}</span>
+                <span style="font:700 clamp(20px,3.4vw,44px)/.98 'Barlow Condensed',sans-serif;text-transform:uppercase;text-wrap:balance">{{ slides.cur.title }}</span>
+                <div style="display:flex;flex-direction:column;gap:clamp(4px,1vw,12px)">
+                  <sc-for list="{{ slides.cur.bullets }}" as="b" hint-placeholder-count="3">
+                    <div style="display:flex;gap:12px;font-size:clamp(12px,1.6vw,19px);line-height:1.35;color:#E2E6EE"><span style="width:14px;height:3px;background:#C01933;flex:none;margin-top:.6em"></span><span>{{ b }}</span></div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="background:#2E3A55 url({{ slides.cur.img }}) center/cover"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <button onClick="{{ slidePrev }}" style="width:48px;height:48px;flex:none;border-radius:8px;background:#fff;border:1px solid #D6D9E0;color:#12172F;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:{{ slides.prevOp }}"><span style="font-family:'Material Symbols Outlined';font-size:26px;line-height:1">arrow_back</span></button>
+              <div style="flex:1;display:flex;gap:6px;justify-content:center">
+                <sc-for list="{{ slides.thumbs }}" as="th" hint-placeholder-count="5">
+                  <button onClick="{{ th.onClick }}" style="width:{{ th.w }};height:8px;border-radius:4px;border:none;padding:0;background:{{ th.bg }};cursor:pointer;transition:width .2s"></button>
+                </sc-for>
+              </div>
+              <span style="font:500 13px 'IBM Plex Mono',monospace;color:#5A6172">{{ slides.label }}</span>
+              <button onClick="{{ slideNext }}" style="width:48px;height:48px;flex:none;border-radius:8px;background:#12172F;border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:{{ slides.nextOp }}"><span style="font-family:'Material Symbols Outlined';font-size:26px;line-height:1">arrow_forward</span></button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isQuiz }}" hint-placeholder-val="{{ false }}">
+          <div style="max-width:760px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px">
+            <sc-if value="{{ quiz.inProgress }}" hint-placeholder-val="{{ true }}">
+              <div style="background:#fff;border:1px solid #E1E3E8;border-radius:12px;padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:20px">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                  <span style="font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#C01933">QUESTION {{ quiz.n }} OF {{ quiz.total }}</span>
+                  <div style="display:flex;gap:4px"><sc-for list="{{ quiz.dots }}" as="dt" hint-placeholder-count="4"><span style="width:24px;height:5px;border-radius:3px;background:{{ dt.bg }}"></span></sc-for></div>
+                </div>
+                <h2 style="margin:0;font:600 clamp(22px,2.6vw,28px)/1.25 'Barlow',sans-serif;text-wrap:pretty">{{ quiz.q }}</h2>
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <sc-for list="{{ quiz.opts }}" as="o" hint-placeholder-count="3">
+                    <button onClick="{{ o.onClick }}" style="display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 16px;border:2px solid {{ o.border }};background:{{ o.bg }};border-radius:10px;cursor:pointer;text-align:left;font:500 17px 'Barlow',sans-serif;color:#12172F">
+                      <span style="width:32px;height:32px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;font:600 14px 'IBM Plex Mono',monospace;background:{{ o.keyBg }};color:{{ o.keyColor }}">{{ o.key }}</span><span style="flex:1">{{ o.t }}</span>
+                    </button>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ quiz.answered }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:10px;background:{{ quiz.fbBg }};color:{{ quiz.fbColor }}"><span style="font-family:'Material Symbols Outlined';font-size:24px;line-height:1">{{ quiz.fbIcon }}</span><span style="font-size:16px;font-weight:600;line-height:1.4">{{ quiz.fb }}</span></div>
+                </sc-if>
+                <button onClick="{{ quizNext }}" style="align-self:flex-end;height:52px;padding:0 24px;border-radius:8px;border:none;background:#12172F;color:#fff;font:600 16px 'Barlow',sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px;opacity:{{ quiz.nextOp }}">{{ quiz.nextLabel }}<span style="font-family:'Material Symbols Outlined';font-size:22px;line-height:1">arrow_forward</span></button>
+              </div>
+            </sc-if>
+            <sc-if value="{{ quiz.finished }}" hint-placeholder-val="{{ false }}">
+              <div style="background:#fff;border:1px solid #E1E3E8;border-radius:12px;padding:clamp(24px,5vw,44px);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+                <span style="font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.14em;color:{{ quiz.resColor }}">{{ quiz.resKicker }}</span>
+                <span style="font:700 88px/1 'Barlow Condensed',sans-serif;color:{{ quiz.resColor }}">{{ quiz.score }}</span>
+                <span style="font-size:17px;color:#3A4152;max-width:40ch">{{ quiz.resText }}</span>
+                <sc-if value="{{ quiz.failed }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ quizRetry }}" style="margin-top:6px;height:50px;padding:0 24px;border-radius:8px;border:1.5px solid #12172F;background:#fff;color:#12172F;font:600 16px 'Barlow',sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px"><span style="font-family:'Material Symbols Outlined';font-size:22px;line-height:1">restart_alt</span>Retake</button>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <div style="display:flex;flex-direction:column;gap:8px;max-width:760px">
+          <span style="font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#C01933">{{ lesson.kicker }}</span>
+          <h1 style="margin:0;font:700 clamp(30px,3.6vw,42px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;text-wrap:balance">{{ lesson.title }}</h1>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:#3A4152;text-wrap:pretty">{{ lesson.desc }}</p>
+        </div>
+      </main>
+
+      <sc-if value="{{ outlineOpen }}" hint-placeholder-val="{{ false }}">
+        <aside style="position:fixed;top:79px;right:0;bottom:0;width:min(360px,100%);z-index:45;background:#fff;border-left:1px solid #E1E3E8;box-shadow:-12px 0 32px rgba(18,23,47,.12);overflow-y:auto;padding-bottom:90px">
+          <div style="padding:18px 20px;border-bottom:1px solid #E1E3E8;display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <div style="display:flex;flex-direction:column;gap:2px"><span style="font:700 20px 'Barlow Condensed',sans-serif;text-transform:uppercase">Outline</span><span style="font-size:13px;color:#5A6172">{{ course.pct }}% complete</span></div>
+            <button onClick="{{ toggleOutline }}" style="width:40px;height:40px;border-radius:8px;border:none;background:#F2F3F5;color:#12172F;cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Outlined';font-size:22px;line-height:1">close</span></button>
+          </div>
+          <sc-for list="{{ outline }}" as="m" hint-placeholder-count="3">
+            <div>
+              <div style="padding:12px 20px 6px;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#5A6172">{{ m.title }}</div>
+              <sc-for list="{{ m.lessons }}" as="l" hint-placeholder-count="2">
+                
+<a href="{{ l.href }}" style="display:flex;align-items:center;gap:12px;padding:10px 20px;min-height:52px;background:{{ l.bg }};border-left:4px solid {{ l.bar }};text-decoration:none;color:#12172F">
+                  <span style="width:30px;height:30px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:{{ l.icBg }};color:{{ l.icColor }}"><span style="font-family:'Material Symbols Outlined';font-size:17px;line-height:1">{{ l.icon }}</span></span>
+                  <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:15px;line-height:1.3;font-weight:{{ l.fw }}">{{ l.title }}</span><span style="font-size:12px;color:#5A6172">{{ l.meta }}</span></span>
+                </a>
+              </sc-for>
+            </div>
+          </sc-for>
+        </aside>
+      </sc-if>
+    </div>
+
+    <div style="position:fixed;left:0;right:0;bottom:0;z-index:48;background:#fff;border-top:1px solid #E1E3E8;box-shadow:0 -6px 20px rgba(18,23,47,.06)">
+      <div style="max-width:1080px;margin:0 auto;padding:12px clamp(12px,3vw,32px);display:flex;align-items:center;gap:12px">
+        <button onClick="{{ prevLesson }}" style="height:52px;padding:0 16px;border-radius:8px;border:1.5px solid #D6D9E0;background:#fff;color:#12172F;font:600 16px 'Barlow',sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px;opacity:{{ lesson.prevOp }}"><span style="font-family:'Material Symbols Outlined';font-size:22px;line-height:1">arrow_back</span><sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">Previous</sc-if></button>
+        <span style="flex:1;font-size:14px;color:#5A6172;text-align:center">{{ lesson.hint }}</span>
+        <button onClick="{{ completeLesson }}" style="height:52px;padding:0 22px;border-radius:8px;border:none;background:#C01933;color:#fff;font:600 16px 'Barlow',sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px;opacity:{{ lesson.completeOp }}" style-hover="background:#9B0A33">{{ lesson.completeLabel }}<span style="font-family:'Material Symbols Outlined';font-size:22px;line-height:1">arrow_forward</span></button>
+      </div>
+    </div>
+  </sc-if>
+</div></x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { ready: false, w: window.innerWidth, outline: false, vPlaying: false, vT: 0, vSpeed: 1, vCC: false, zoom: 1, slide: 0, qi: 0, ans: {}, finished: false };
+  componentDidMount() {
+    const go = () => { if (window.TOU.requireUser()) this.setState({ ready: true }); };
+    if (window.TOU) go(); else { const t = setInterval(() => { if (window.TOU) { clearInterval(t); go(); } }, 20); }
+    this._rs = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('resize', this._rs);
+    this._iv = setInterval(() => {
+      if (!this.state.vPlaying || !this._dur) return;
+      const t = this.state.vT + 0.25 * this.state.vSpeed;
+      this.setState(t >= this._dur ? { vT: this._dur, vPlaying: false } : { vT: t });
+    }, 250);
+  }
+  componentWillUnmount() { clearInterval(this._iv); window.removeEventListener('resize', this._rs); }
+  renderVals() {
+    const s = this.state, T = window.TOU, desktop = s.w >= 900;
+    if (!s.ready || !T) return { ready: false, desktop };
+    const c = T.course(T.param('course')), fl = T.flat(c), done = T.state().done;
+    const l = fl.find(x => x.id === T.param('lesson')) || fl[0], li = fl.indexOf(l), ct = T.contentOf(c, l), cp = T.pct(c);
+    const dur = this._dur = l.dur || 240;
+    const qs = ct.qs || [], score = qs.filter((qq, i) => s.ans[i] === qq.a).length;
+    const passed = s.finished && score / Math.max(qs.length, 1) >= 0.75;
+    const lessonDone = !!done[l.id], canComplete = l.type !== 'quiz' || passed || lessonDone;
+    const slides = ct.slides || [], pages = ct.pages || [];
+    const sl = slides[Math.min(s.slide, slides.length - 1)] || { title: '', bullets: [], img: '' };
+    const descs = { video: 'Watch the full video. Turn on captions with CC, or slow down and replay any step.', pdf: 'Scroll through the reference document. Zoom in for detail or download it for the floor.', slides: 'Step through each slide. Key points are summarised for quick review on the job.', quiz: 'One question at a time with instant feedback. You need 75% to pass.' };
+    const lessonUrl = id => T.url('Lesson', { course: c.id, lesson: id });
+    const cq = qs[s.qi] || { q: '', opts: [], a: 0 }, picked = s.ans[s.qi];
+    document.title = l.title + ' · TechOps University';
+    return {
+      ready: true, desktop, courseHref: T.url('Course', { id: c.id }),
+      course: { code: c.code, title: c.title, pct: cp },
+      segs: fl.map(x => ({ href: lessonUrl(x.id), title: x.title, bg: x.id === l.id ? '#fff' : done[x.id] ? '#C01933' : 'rgba(255,255,255,.2)' })),
+      outlineOpen: s.outline, outlineBg: s.outline ? 'rgba(255,255,255,.14)' : 'transparent', toggleOutline: () => this.setState({ outline: !s.outline }),
+      isVideo: l.type === 'video', isPdf: l.type === 'pdf', isSlides: l.type === 'slides', isQuiz: l.type === 'quiz',
+      lesson: { title: l.title, img: l.img || c.img, pos: (li + 1) + '/' + fl.length, kicker: 'LESSON ' + (li + 1) + ' · ' + T.TYPES[l.type].label.toUpperCase(), desc: descs[l.type],
+        prevOp: li > 0 ? 1 : 0.35, completeOp: canComplete ? 1 : 0.4,
+        hint: desktop ? (lessonDone ? 'Completed' : l.type === 'quiz' && !passed ? 'Pass the knowledge check to continue' : '') : '',
+        completeLabel: lessonDone ? (li < fl.length - 1 ? 'Next' : 'Finish') : (desktop ? 'Complete & continue' : 'Complete') },
+      outline: T.modsOf(c).map(m => ({ title: m.title.toUpperCase(), lessons: m.lessons.map(x => {
+        const d = !!done[x.id], act = x.id === l.id;
+        return { title: x.title, href: lessonUrl(x.id), icon: d ? 'check' : T.TYPES[x.type].icon, icBg: d ? '#2E7D4F' : act ? '#C01933' : '#EEF0F4', icColor: d || act ? '#fff' : '#12172F',
+          meta: T.TYPES[x.type].label + (x.type === 'video' && x.dur ? ' · ' + T.fmt(x.dur) : ''), bg: act ? '#FBE8EB' : '#fff', bar: act ? '#C01933' : 'transparent', fw: act ? 600 : 400 };
+      }) })),
+      video: { showBig: !s.vPlaying, bigIcon: s.vT >= dur ? 'replay' : 'play_arrow', dim: s.vPlaying ? 0 : 0.35, ctrlIcon: s.vPlaying ? 'pause' : 'play_arrow',
+        pctW: (100 * s.vT / dur) + '%', time: T.fmt(s.vT) + ' / ' + T.fmt(dur), speed: s.vSpeed + 'x', captions: s.vCC, ccBg: s.vCC ? '#C01933' : 'transparent',
+        caption: T.CAPTIONS[Math.min(3, Math.floor(4 * s.vT / dur))] },
+      vToggle: () => this.setState({ vPlaying: !s.vPlaying, vT: s.vT >= dur ? 0 : s.vT }),
+      vBack: () => this.setState({ vT: Math.max(0, s.vT - 10) }),
+      vSeek: e => { const r = e.currentTarget.getBoundingClientRect(); this.setState({ vT: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * dur }); },
+      vSpeed: () => this.setState({ vSpeed: s.vSpeed === 1 ? 1.5 : s.vSpeed === 1.5 ? 2 : 1 }),
+      vCaptions: () => this.setState({ vCC: !s.vCC }),
+      pdf: { file: c.code.replace(' ', '-') + '_' + l.title.replace(/[^A-Za-z0-9]+/g, '_').slice(0, 40) + '.pdf', ref: c.code + (c.ata ? ' · ATA ' + c.ata : ''),
+        zoomLabel: Math.round(s.zoom * 100) + '%', maxW: Math.round(720 * s.zoom) + 'px', fs: (15 * s.zoom).toFixed(1) + 'px',
+        pages: pages.map((pg, i) => ({ h: pg.h, paras: pg.paras || [], hasWarn: !!pg.warn, warn: pg.warn || '', warnLabel: pg.warnLabel || 'NOTE', hasSteps: !!pg.steps, steps: pg.steps || [], num: 'PAGE ' + (i + 1) + ' OF ' + pages.length })) },
+      zoomIn: () => this.setState({ zoom: Math.min(1.4, +(s.zoom + 0.1).toFixed(1)) }), zoomOut: () => this.setState({ zoom: Math.max(0.7, +(s.zoom - 0.1).toFixed(1)) }),
+      slides: { cur: sl, kicker: 'SLIDE ' + String(s.slide + 1).padStart(2, '0'), label: (s.slide + 1) + '/' + slides.length, prevOp: s.slide > 0 ? 1 : 0.35, nextOp: s.slide < slides.length - 1 ? 1 : 0.35,
+        thumbs: slides.map((x, i) => ({ w: i === s.slide ? '32px' : '8px', bg: i === s.slide ? '#C01933' : i < s.slide ? '#12172F' : '#C9CDD6', onClick: () => this.setState({ slide: i }) })) },
+      slidePrev: () => this.setState({ slide: Math.max(0, s.slide - 1) }), slideNext: () => this.setState({ slide: Math.min(slides.length - 1, s.slide + 1) }),
+      quiz: {
+        inProgress: !s.finished, finished: s.finished, n: s.qi + 1, total: qs.length, q: cq.q, answered: picked != null,
+        dots: qs.map((x, i) => ({ bg: i < s.qi ? (s.ans[i] === x.a ? '#2E7D4F' : '#C01933') : i === s.qi ? '#12172F' : '#E1E3E8' })),
+        opts: cq.opts.map((t, j) => {
+          const sel = picked === j, right = j === cq.a, shown = picked != null;
+          let border = '#E1E3E8', bg = '#fff', keyBg = '#EEF0F4', keyColor = '#12172F';
+          if (shown && right) { border = '#2E7D4F'; bg = '#EDF7F1'; keyBg = '#2E7D4F'; keyColor = '#fff'; }
+          else if (shown && sel) { border = '#C01933'; bg = '#FBE8EB'; keyBg = '#C01933'; keyColor = '#fff'; }
+          return { t, key: 'ABCD'[j], border, bg, keyBg, keyColor, onClick: () => { if (picked == null) this.setState({ ans: { ...s.ans, [s.qi]: j } }); } };
+        }),
+        fb: picked === cq.a ? 'Correct.' : 'Not quite — the correct answer is highlighted.', fbIcon: picked === cq.a ? 'check_circle' : 'info',
+        fbBg: picked === cq.a ? '#EDF7F1' : '#FBE8EB', fbColor: picked === cq.a ? '#1F5E39' : '#A3132A',
+        nextOp: picked != null ? 1 : 0.35, nextLabel: s.qi < qs.length - 1 ? 'Next question' : 'See result',
+        score: score + '/' + qs.length, failed: s.finished && !passed, resColor: passed ? '#2E7D4F' : '#C01933', resKicker: passed ? 'PASSED' : 'NOT PASSED',
+        resText: passed ? 'Nice work. Complete the lesson below to finish this course.' : 'You need 75% to pass. Review the material and retake the check.'
+      },
+      quizNext: () => { if (picked == null) return; if (s.qi < qs.length - 1) this.setState({ qi: s.qi + 1 }); else this.setState({ finished: true }); },
+      quizRetry: () => this.setState({ qi: 0, ans: {}, finished: false }),
+      prevLesson: () => { if (li > 0) location.href = lessonUrl(fl[li - 1].id); },
+      completeLesson: () => {
+        if (!canComplete) return;
+        const nd = { ...done, [l.id]: 1 };
+        T.save({ done: nd });
+        const next = fl.slice(li + 1).find(x => !nd[x.id]) || fl.find(x => !nd[x.id]);
+        if (next) location.href = lessonUrl(next.id);
+        else if (lessonDone && li < fl.length - 1) location.href = lessonUrl(fl[li + 1].id);
+        else T.go('Complete', { course: c.id });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
